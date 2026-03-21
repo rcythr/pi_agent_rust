@@ -119,6 +119,10 @@ pub struct CompatConfig {
     pub system_role_name: Option<String>,
     /// Override the stop-reason field name in responses.
     pub stop_reason_field: Option<String>,
+    /// Override the tool_choice value for OpenAI Chat Completions requests.
+    /// Defaults to "auto" when tools are present, but can be overridden per-provider.
+    /// Some endpoints may require "required" instead of "auto".
+    pub tool_choice: Option<String>,
 
     // ── Per-provider request headers ────────────────────────────────────
     /// Extra HTTP headers injected into every request for this provider.
@@ -1552,6 +1556,10 @@ fn merge_compat(
                     .vercel_gateway_routing
                     .clone()
                     .or_else(|| provider.vercel_gateway_routing.clone()),
+                tool_choice: model
+                    .tool_choice
+                    .clone()
+                    .or_else(|| provider.tool_choice.clone()),
             })
         }
     }

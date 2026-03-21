@@ -199,6 +199,19 @@ impl OpenAIProvider {
 
         let stream_options = Some(OpenAIStreamOptions { include_usage });
 
+        // llama-server and other OpenAI-compatible local inference servers require
+        // tool_choice: "auto" to be explicitly present when tools are configured,
+        // otherwise they ignore the tools array and return finish_reason: stop.
+        // The official OpenAI API defaults to "auto" when omitted, but local servers do not.
+        let tool_choice = if tools.is_some() {
+            self.compat
+                .as_ref()
+                .and_then(|c| c.tool_choice.as_deref())
+                .or(Some("auto"))
+        } else {
+            None
+        };
+
         OpenAIRequest {
             model: &self.model,
             messages,
@@ -208,6 +221,7 @@ impl OpenAIProvider {
             tools,
             stream: true,
             stream_options,
+            tool_choice,
         }
     }
 
@@ -860,6 +874,8 @@ pub struct OpenAIRequest<'a> {
     stream: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     stream_options: Option<OpenAIStreamOptions>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    tool_choice: Option<&'a str>,
 }
 
 #[derive(Debug, Serialize)]
