@@ -33,8 +33,8 @@ pkgs.rustPlatform.buildRustPackage {
   src = fetchFromGitHub {
     owner = "daveman1010221";
     repo  = "pi_agent_rust";
-    rev   = "1511da6f4fe8a06d3499e3ce0f1fb9d528d27bc9";
-    hash  = "sha256-UiRkt0yTBKKicbJ2sZhO/RTHhQS4Y//wRwsIHXBTjcU=";
+    rev   = "dc8d38a159f6330ea672f2fe289eebd2a47dc58b";
+    hash  = "sha256-b6LGd53bDOAM/XT0c/pQGMpkXzr2RyZQEW75RjDO/bs=";
   };
 
   cargoHash = "sha256-ePylxnZz9gTNZu/stkygim1lnd/4GFJKxW8mJB698I4=";
